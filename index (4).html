@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="10 practical COBOL interview questions explained by Kiran Induri." />
+  <title>10 COBOL Interview Questions | Kiran Induri</title>
+
+  <!-- Elegant, recruiter-friendly fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #07111f;
+      --surface: rgba(255,255,255,.07);
+      --surface-strong: rgba(255,255,255,.11);
+      --text: #f8fafc;
+      --muted: #b8c2d1;
+      --accent: #62a8ff;
+      --accent-2: #78f0c6;
+      --border: rgba(255,255,255,.13);
+      --shadow: 0 24px 70px rgba(0,0,0,.35);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(98,168,255,.18), transparent 32%),
+        radial-gradient(circle at 85% 10%, rgba(120,240,198,.12), transparent 28%),
+        linear-gradient(145deg, #07111f 0%, #0b1728 52%, #07111f 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+
+    a { color: inherit; }
+    button { font: inherit; }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px 0;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07111f;
+      box-shadow: 0 10px 30px rgba(98,168,255,.22);
+    }
+
+    .identity strong { display: block; }
+    .identity a {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: .88rem;
+      text-decoration: none;
+    }
+
+    .contact-button, .primary-button {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 11px 17px;
+      text-decoration: none;
+      font-weight: 700;
+      background: rgba(255,255,255,.08);
+      transition: .25s ease;
+    }
+
+    .contact-button:hover, .primary-button:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.14);
+    }
+
+    .hero {
+      padding: 62px 0 42px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--accent-2);
+      background: rgba(120,240,198,.06);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: "Space Grotesk", sans-serif;
+      letter-spacing: -.035em;
+    }
+
+    h1 {
+      max-width: 860px;
+      margin: 22px auto 18px;
+      font-size: clamp(2.7rem, 7vw, 5.9rem);
+      line-height: .98;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #ffffff, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 730px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .primary-button {
+      border-color: transparent;
+      color: #07111f;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 34px auto 0;
+      max-width: 690px;
+    }
+
+    .stat {
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+    }
+
+    .stat b {
+      display: block;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.25rem;
+    }
+
+    .stat span { color: var(--muted); font-size: .82rem; }
+
+    .content-shell {
+      margin: 38px auto 70px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: rgba(5,13,25,.72);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+    }
+
+    .tablist {
+      display: flex;
+      gap: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: thin;
+    }
+
+    .tab {
+      flex: 0 0 auto;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 10px 15px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .tab:hover { color: var(--text); background: var(--surface); }
+    .tab[aria-selected="true"] {
+      color: #07111f;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .panel {
+      display: none;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 34px;
+      min-height: 440px;
+      padding: clamp(28px, 5vw, 58px);
+      animation: fadeUp .35s ease;
+    }
+
+    .panel.active { display: grid; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .number {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(5rem, 14vw, 10rem);
+      line-height: .8;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,.22);
+    }
+
+    .visual-card {
+      position: relative;
+      min-height: 300px;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(98,168,255,.24), transparent 45%),
+        var(--surface);
+    }
+
+    .visual-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 1px solid rgba(120,240,198,.35);
+      box-shadow: 0 0 0 24px rgba(120,240,198,.035),
+                  0 0 0 50px rgba(98,168,255,.025);
+    }
+
+    .code-symbol {
+      position: relative;
+      z-index: 1;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      color: var(--accent-2);
+      text-align: center;
+    }
+
+    .panel-copy { align-self: center; }
+    .panel-copy .label {
+      color: var(--accent-2);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .76rem;
+    }
+
+    .panel-copy h2 {
+      margin: 10px 0 16px;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.04;
+    }
+
+    .panel-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+      line-height: 1.78;
+    }
+
+    .answer {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-left: 3px solid var(--accent-2);
+      border-radius: 0 16px 16px 0;
+      background: var(--surface);
+    }
+
+    .answer strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .panel-nav {
+      display: flex;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .panel-nav button {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--text);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .panel-nav button:hover { background: var(--surface-strong); }
+
+    .article {
+      padding: 30px 0 85px;
+    }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 42px;
+    }
+
+    .article h2 {
+      margin-top: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+    }
+
+    .article-copy p {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 1.04rem;
+    }
+
+    .takeaway {
+      margin-top: 24px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    footer {
+      padding: 32px 0 42px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .progress {
+      position: fixed;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    @media (max-width: 760px) {
+      .topbar { align-items: flex-start; }
+      .contact-button { display: none; }
+      .hero { padding-top: 42px; }
+      .stats { grid-template-columns: 1fr; }
+      .panel, .article-grid { grid-template-columns: 1fr; }
+      .panel { min-height: auto; }
+      .visual-card { min-height: 220px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header class="container">
+    <nav class="topbar" aria-label="Primary navigation">
+      <div class="identity">
+        <div class="avatar" aria-hidden="true">KI</div>
+        <div>
+          <strong>Kiran Induri</strong>
+          <!-- Replace the email below in BOTH the visible text and mailto address -->
+          <a href="mailto:narik.kiran95@gmail.com">narik.kiran95@gmail.com</a>
+        </div>
+      </div>
+      <a class="contact-button" href="mailto:narik.kiran95@gmail.com?subject=Mainframe%20Opportunity">Contact for opportunities</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <span class="eyebrow">Mainframe Interview Series</span>
+      <h1><span class="gradient-text">10 COBOL questions</span><br>worth mastering</h1>
+      <p>
+        A practical, recruiter-friendly guide covering COBOL storage, control flow,
+        VSAM, DB2, JCL, IMS, CICS and production support—built for quick review before
+        a technical interview.
+      </p>
+
+      <div class="hero-actions">
+        <a class="primary-button" href="#cheat-sheet">Explore the cheat sheet</a>
+        <a class="contact-button" href="#article">Read the article</a>
+      </div>
+
+      <div class="stats" aria-label="Article highlights">
+        <div class="stat"><b>10</b><span>Interview topics</span></div>
+        <div class="stat"><b>9+</b><span>Years of experience</span></div>
+        <div class="stat"><b>1</b><span>Quick study guide</span></div>
+      </div>
+    </section>
+
+    <section id="cheat-sheet" class="container content-shell">
+      <div class="tablist" role="tablist" aria-label="COBOL interview topics">
+        <button class="tab" role="tab" aria-selected="true" data-index="0">Overview</button>
+        <button class="tab" role="tab" aria-selected="false" data-index="1">COMP-3</button>
+        <button class="tab" role="tab" aria-selected="false" data-index="2">PERFORM</button>
+        <button class="tab" role="tab" aria-selected="false" data-index="3">VSAM</button>
+        <button class="tab" role="tab" aria-selected="false" data-index="4">DB2</button>
+        <button class="tab" role="tab" aria-selected="false" data-index="5">JCL</button>
+        <button class="tab" role="tab" aria-selected="false" data-index="6">IMS</button>
+        <button class="tab" role="tab" aria-selected="false" data-index="7">CICS</button>
+        <button class="tab" role="tab" aria-selected="false" data-index="8">Support</button>
+        <button class="tab" role="tab" aria-selected="false" data-index="9">Final Tip</button>
+      </div>
+
+      <div id="panels">
+        <article class="panel active" role="tabpanel">
+          <div class="visual-card"><div class="code-symbol">COBOL<br>10×</div></div>
+          <div class="panel-copy">
+            <span class="label">Question 01</span>
+            <h2>What should a senior COBOL developer understand?</h2>
+            <p>A strong answer connects language fundamentals with real production behavior: data representation, control flow, file handling, database access, transaction processing and reliable batch operations.</p>
+            <div class="answer"><strong>Interview angle</strong>Explain not only what a feature does, but where you used it, why you selected it and how you diagnosed failures.</div>
+            <div class="panel-nav"><button data-next>Next topic →</button></div>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel">
+          <div class="visual-card"><div class="code-symbol">COMP-3</div></div>
+          <div class="panel-copy">
+            <span class="label">Question 02</span>
+            <h2>What is COMP-3?</h2>
+            <p>COMP-3 is packed-decimal storage. Each digit occupies half a byte, while the final half-byte stores the sign. It is widely used for financial values because it saves space and supports precise decimal arithmetic.</p>
+            <div class="answer"><strong>Example</strong>PIC S9(7)V99 COMP-3 stores a signed value with seven integer digits and two decimal digits.</div>
+            <div class="panel-nav"><button data-prev>← Previous</button><button data-next>Next →</button></div>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel">
+          <div class="visual-card"><div class="code-symbol">PERFORM<br>≠ GO TO</div></div>
+          <div class="panel-copy">
+            <span class="label">Question 03</span>
+            <h2>PERFORM versus GO TO</h2>
+            <p>PERFORM supports structured control flow and returns automatically after a paragraph or section completes. GO TO transfers execution directly and can make programs harder to read, test and maintain.</p>
+            <div class="answer"><strong>Best practice</strong>Use inline or out-of-line PERFORM constructs for loops and reusable logic. Reserve GO TO for rare legacy patterns that cannot be safely refactored immediately.</div>
+            <div class="panel-nav"><button data-prev>← Previous</button><button data-next>Next →</button></div>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel">
+          <div class="visual-card"><div class="code-symbol">VSAM<br>KSDS</div></div>
+          <div class="panel-copy">
+            <span class="label">Question 04</span>
+            <h2>How does a VSAM KSDS work?</h2>
+            <p>A Key-Sequenced Data Set stores records in key order and uses an index for direct or sequential access. The key must be unique, and alternate indexes can support additional retrieval paths.</p>
+            <div class="answer"><strong>Operational detail</strong>Mention CI/CA splits, IDCAMS, file status handling and how high split activity can affect performance.</div>
+            <div class="panel-nav"><button data-prev>← Previous</button><button data-next>Next →</button></div>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel">
+          <div class="visual-card"><div class="code-symbol">OPEN<br>FETCH<br>CLOSE</div></div>
+          <div class="panel-copy">
+            <span class="label">Question 05</span>
+            <h2>What is a DB2 cursor?</h2>
+            <p>A cursor lets a COBOL program process a multi-row result set one row at a time. The typical lifecycle is DECLARE, OPEN, FETCH repeatedly and CLOSE.</p>
+            <div class="answer"><strong>Senior-level detail</strong>Discuss SQLCODE handling, host variables, null indicators, commit frequency, index usage and avoiding unnecessary row-by-row processing.</div>
+            <div class="panel-nav"><button data-prev>← Previous</button><button data-next>Next →</button></div>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel">
+          <div class="visual-card"><div class="code-symbol">//JOB<br>//EXEC<br>//DD</div></div>
+          <div class="panel-copy">
+            <span class="label">Question 06</span>
+            <h2>What are the main JCL components?</h2>
+            <p>A JOB statement identifies the workload, EXEC runs a program or procedure and DD statements define input, output and supporting data sets.</p>
+            <div class="answer"><strong>Production angle</strong>Be prepared to explain DISP, symbolic parameters, condition handling, restart logic, GDGs, utility steps and scheduler dependencies.</div>
+            <div class="panel-nav"><button data-prev>← Previous</button><button data-next>Next →</button></div>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel">
+          <div class="visual-card"><div class="code-symbol">DL/I<br>GU GN<br>ISRT</div></div>
+          <div class="panel-copy">
+            <span class="label">Question 07</span>
+            <h2>What should you know about IMS?</h2>
+            <p>IMS/DB organizes data hierarchically and is accessed through DL/I calls such as GU, GN, GNP, ISRT, REPL and DLET. IMS/DC handles high-volume online message processing.</p>
+            <div class="answer"><strong>Key concepts</strong>Explain DBDs, PSBs, PCBs, SSA qualification, parent-child relationships and status-code validation.</div>
+            <div class="panel-nav"><button data-prev>← Previous</button><button data-next>Next →</button></div>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel">
+          <div class="visual-card"><div class="code-symbol">CICS<br>COMMAREA</div></div>
+          <div class="panel-copy">
+            <span class="label">Question 08</span>
+            <h2>How does a CICS transaction work?</h2>
+            <p>CICS manages online transactions and provides commands for screen handling, file access, program linking and task control. Programs are commonly pseudo-conversational to release resources between user interactions.</p>
+            <div class="answer"><strong>Commands to discuss</strong>RECEIVE, SEND, READ, WRITE, REWRITE, LINK, XCTL and RETURN TRANSID COMMAREA.</div>
+            <div class="panel-nav"><button data-prev>← Previous</button><button data-next>Next →</button></div>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel">
+          <div class="visual-card"><div class="code-symbol">ABEND<br>→ RCA</div></div>
+          <div class="panel-copy">
+            <span class="label">Question 09</span>
+            <h2>How do you handle a production failure?</h2>
+            <p>Start with impact and urgency, review scheduler and job output, identify the failing step and abend, inspect dumps and data conditions, apply the safest recovery action and validate downstream processing.</p>
+            <div class="answer"><strong>Tools</strong>SDSF, Abend-AID, Xpediter, File-AID, SPUFI, CA7 or Control-M, plus incident and change-management systems.</div>
+            <div class="panel-nav"><button data-prev>← Previous</button><button data-next>Next →</button></div>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel">
+          <div class="visual-card"><div class="code-symbol">SAVE<br>SHARE<br>CONNECT</div></div>
+          <div class="panel-copy">
+            <span class="label">Question 10</span>
+            <h2>Turn knowledge into a strong interview story</h2>
+            <p>For every technical answer, add one concise example: the business context, the problem, your action, the tools used and the measurable result.</p>
+            <div class="answer"><strong>Recruiter note</strong>I am open to C2C Senior Mainframe Developer opportunities involving COBOL, JCL, DB2, CICS, IMS, VSAM and production support.</div>
+            <div class="panel-nav"><button data-prev>← Previous</button><button data-first>Start again ↻</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="article" class="article container">
+      <div class="article-grid">
+        <div>
+          <span class="eyebrow">Article</span>
+          <h2>Why these questions matter</h2>
+        </div>
+        <div class="article-copy">
+          <p>
+            Mainframe interviews rarely test syntax alone. Interviewers want to know whether a developer can connect COBOL code to the wider processing environment. A program may read a VSAM file, call DB2, run through JCL, execute under CICS or IMS and depend on a scheduler-controlled batch chain. That is why the strongest candidates answer in terms of complete application behavior.
+          </p>
+          <p>
+            COMP-3 is a good example. Defining it as packed decimal is correct, but an experienced developer should also explain why financial applications use it, how signs and decimal positions are represented and what can happen when incompatible definitions are moved or compared. The same principle applies to PERFORM, cursors, KSDS files and transaction-processing commands.
+          </p>
+          <p>
+            Production-support questions are especially valuable because they reveal judgment. A senior developer should demonstrate an orderly troubleshooting process: assess impact, review logs, identify the failing component, protect data integrity, select the correct restart point and communicate clearly with dependent teams. Technical knowledge becomes more convincing when paired with a real incident and a measurable outcome.
+          </p>
+          <div class="takeaway">
+            <strong>Final takeaway</strong>
+            <p>Prepare one real example for each topic. A concise story about a DB2 performance improvement, CICS issue, VSAM failure or batch restart will be more memorable than a textbook definition.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Created by <strong>Kiran Induri</strong> · Senior Mainframe Developer ·
+      <a href="mailto:narik.kiran95@gmail.com">narik.kiran95@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = [...document.querySelectorAll(".tab")];
+    const panels = [...document.querySelectorAll(".panel")];
+
+    function activate(index) {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.setAttribute("aria-selected", active);
+        panels[i].classList.toggle("active", active);
+      });
+      tabs[index].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    }
+
+    tabs.forEach((tab, index) => tab.addEventListener("click", () => activate(index)));
+
+    document.querySelectorAll("[data-next]").forEach((button, index) => {
+      button.addEventListener("click", () => activate(Math.min(index + 1, panels.length - 1)));
+    });
+
+    document.querySelectorAll("[data-prev]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const current = panels.findIndex(panel => panel.classList.contains("active"));
+        activate(Math.max(current - 1, 0));
+      });
+    });
+
+    document.querySelector("[data-first]").addEventListener("click", () => activate(0));
+
+    document.addEventListener("keydown", (event) => {
+      const current = panels.findIndex(panel => panel.classList.contains("active"));
+      if (event.key === "ArrowRight") activate(Math.min(current + 1, panels.length - 1));
+      if (event.key === "ArrowLeft") activate(Math.max(current - 1, 0));
+    });
+
+    const progress = document.getElementById("progress");
+    window.addEventListener("scroll", () => {
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = `${height > 0 ? (window.scrollY / height) * 100 : 0}%`;
+    });
+  </script>
+</body>
+</html>
